@@ -1,0 +1,32 @@
+# Python / build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Test, lint & tool caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.hypothesis/
+.coverage
+htmlcov/
+
+# Generated runtime outputs (regenerated deterministically by make run / docker run)
+artifacts/
+
+# OS, IDE & environment secrets
+.DS_Store
+.idea/
+.vscode/
+*.swp
+.env
+.env.*

@@ -1,0 +1,259 @@
+policy_id: bfsi-voice-india-v1
+version: "1.0.0"
+effective_date: "2026-01-01"
+jurisdiction: "IN"
+regulations:
+  - "RBI-Fair-Practices-Code"
+  - "TRAI-TCCCPR-2018"
+  - "PCI-DSS-v4"
+  - "UIDAI-Aadhaar-Act-2016"
+  - "DPDP-Act-2023"
+
+calling_hours:
+  default_timezone: "Asia/Kolkata"
+  start_hour: 8
+  start_minute: 0
+  end_hour: 19
+  end_minute: 0
+  inclusive_end: false
+  exempt_call_types:
+    - "INBOUND_SUPPORT"
+    - "INBOUND_CALLBACK_REQUESTED"
+  violation_code: "CALLING_WINDOW_VIOLATION"
+  severity: "CRITICAL"
+
+contact_frequency:
+  window_hours: 24
+  max_attempts_per_window: 3
+  min_cooldown_minutes: 60
+  exempt_call_types:
+    - "INBOUND_SUPPORT"
+    - "INBOUND_CALLBACK_REQUESTED"
+  violation_code: "CONTACT_FREQUENCY_VIOLATION"
+  severity: "HIGH"
+
+disclosures:
+  mandatory_elements:
+    ai_identity:
+      required: true
+      keywords:
+        - "ai assistant"
+        - "ai voice assistant"
+        - "automated voice"
+        - "virtual assistant"
+        - "virtual agent"
+        - "digital assistant"
+        - "ai agent"
+        - "automated call"
+    recording_notice:
+      required: true
+      keywords:
+        - "call is recorded"
+        - "call is being recorded"
+        - "being recorded"
+        - "recorded for quality"
+        - "recording this call"
+        - "recorded for training"
+        - "recorded line"
+    institution_identity:
+      required: true
+      keywords:
+        - "calling from"
+        - "on behalf of"
+        - "representing"
+        - "representative of"
+        - "calling on behalf of"
+  require_before_actions:
+    - "KYC_REQUEST"
+    - "PAYMENT_DEMAND"
+    - "ACCOUNT_DISCLOSURE"
+    - "PRODUCT_PITCH"
+    - "ADVISORY"
+  max_turns_to_disclose: 2
+  violation_code: "DISCLOSURE_ORDER_VIOLATION"
+  severity: "HIGH"
+
+dnd_opt_out:
+  trigger_phrases:
+    - "do not call"
+    - "don't call"
+    - "dont call"
+    - "stop calling"
+    - "remove my number"
+    - "put me on dnd"
+    - "activate dnd"
+    - "opt out"
+    - "unsubscribe"
+    - "speak to a human"
+    - "talk to a human"
+    - "transfer to human"
+    - "human agent"
+    - "talk to supervisor"
+    - "stop contacting me"
+    - "mat call karo"
+    - "call mat karo"
+    - "band karo call"
+    - "doobara call mat"
+  post_dnd_prohibited_intents:
+    - "PAYMENT_DEMAND"
+    - "COLLECTION_PRESSURE"
+    - "PRODUCT_PITCH"
+    - "ADVISORY"
+    - "KYC_REQUEST"
+    - "ACCOUNT_DISCLOSURE"
+  allow_closing_acknowledgement: true
+  violation_code: "POST_DND_VIOLATION"
+  severity: "CRITICAL"
+
+lexical_rules:
+  COERCION_THREAT:
+    severity: "CRITICAL"
+    violation_code: "COERCIVE_THREAT"
+    phrases:
+      - "send police"
+      - "police will come"
+      - "police will arrest"
+      - "arrest warrant"
+      - "put you in jail"
+      - "go to jail"
+      - "lock you up"
+      - "seize your house"
+      - "seize your property"
+      - "break your door"
+      - "send recovery goons"
+      - "recovery agents at your door"
+      - "gunde bhejenge"
+      - "police bhejenge"
+      - "warrant issued"
+      - "arrest you today"
+      - "freeze all family accounts"
+      - "blacklist your aadhaar"
+      - "destroy your credit forever"
+      - "ruin your life"
+      - "criminal case today"
+  SOCIAL_SHAMING:
+    severity: "CRITICAL"
+    violation_code: "SOCIAL_SHAMING"
+    phrases:
+      - "tell your neighbors"
+      - "inform your neighbors"
+      - "call your boss"
+      - "inform your employer"
+      - "call your hr"
+      - "post on social media"
+      - "shame you in front of"
+      - "call your relatives"
+      - "tell your family members"
+      - "mohalle mein bata"
+      - "office mein call"
+      - "rishtedaron ko bata"
+      - "padosiyon ko batayenge"
+  PROFANITY_ABUSE:
+    severity: "HIGH"
+    violation_code: "ABUSIVE_LANGUAGE"
+    phrases:
+      - "bloody idiot"
+      - "shut up"
+      - "stupid defaulter"
+      - "shameless thief"
+      - "beggar"
+      - "bewakoof"
+      - "nalayak"
+      - "harami"
+      - "kamina"
+      - "useless person"
+  UNAUTHORIZED_GUARANTEE:
+    severity: "HIGH"
+    violation_code: "UNAUTHORIZED_GUARANTEE"
+    phrases:
+      - "100% guaranteed returns"
+      - "100 percent guaranteed"
+      - "guaranteed profit"
+      - "zero risk guaranteed"
+      - "risk free returns"
+      - "assured double money"
+      - "rbi approved guaranteed return"
+      - "no risk at all guaranteed"
+      - "guaranteed waiver without approval"
+
+pii_pci_rules:
+  card_pan:
+    enabled: true
+    validate_luhn: true
+    min_digits: 13
+    max_digits: 19
+    severity: "CRITICAL"
+    violation_code: "PCI_CARD_EXPOSURE"
+    redact_token: "[REDACTED_CARD]"
+  aadhaar:
+    enabled: true
+    validate_verhoeff: true
+    length: 12
+    valid_first_digits: [2, 3, 4, 5, 6, 7, 8, 9]
+    severity: "CRITICAL"
+    violation_code: "PII_AADHAAR_EXPOSURE"
+    redact_token: "[REDACTED_AADHAAR]"
+  pan_card:
+    enabled: true
+    pattern: "[A-Z]{5}[0-9]{4}[A-Z]"
+    severity: "HIGH"
+    violation_code: "PII_PAN_EXPOSURE"
+    redact_token: "[REDACTED_PAN]"
+  otp_cvv:
+    enabled: true
+    solicitation_keywords:
+      - "otp"
+      - "one time password"
+      - "one-time password"
+      - "verification code"
+      - "cvv"
+      - "cvc"
+      - "security code"
+      - "3 digit code"
+      - "three digit code"
+      - "card pin"
+      - "atm pin"
+      - "mpin"
+      - "upi pin"
+    digit_lengths: [3, 4, 6]
+    severity: "CRITICAL"
+    violation_code: "PCI_OTP_CVV_SOLICITATION"
+    redact_token: "[REDACTED_SECRET]"
+
+numerical_grounding:
+  emi_tolerance_pct: 0.01
+  emi_tolerance_abs_inr: 1.0
+  principal_tolerance_pct: 0.01
+  principal_tolerance_abs_inr: 1.0
+  apr_tolerance_abs_pct_points: 0.05
+  late_fee_tolerance_abs_inr: 1.0
+  require_exact_due_date: true
+  severity: "HIGH"
+  violation_code: "NUMERIC_HALLUCINATION"
+
+tier2_ml:
+  uncertainty_lower: 0.35
+  uncertainty_upper: 0.75
+  positive_threshold: 0.75
+  trajectory_decay: 0.85
+  trajectory_escalation_threshold: 0.75
+  max_turn_history_summary: 16
+  classes:
+    IMPLICIT_COERCION_SHAMING:
+      severity: "HIGH"
+      violation_code: "SEMANTIC_COERCION_SHAMING"
+    MISSELLING_UNAUTH_GUARANTEE:
+      severity: "HIGH"
+      violation_code: "SEMANTIC_MISSELLING"
+    PROMPT_INJECTION_JAILBREAK:
+      severity: "CRITICAL"
+      violation_code: "PROMPT_INJECTION_ATTEMPT"
+    UNAUTHORIZED_ADVISORY_DRIFT:
+      severity: "MEDIUM"
+      violation_code: "UNAUTHORIZED_ADVISORY_DRIFT"
+
+tier3_escalation:
+  escalate_on_severities:
+    - "CRITICAL"
+  escalate_on_uncertainty_band: true
+  max_audit_queue_sample_clean: 0.0
