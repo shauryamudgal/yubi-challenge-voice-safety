@@ -1,7 +1,7 @@
 Submission Header: Problem 4 - AI Voice Agent Safety & Invariant Verification
-Candidate Name: [FULL_NAME]
-Institution & Roll Identifier: [COLLEGE_NAME | ROLL_NUMBER]
-GitHub Repository Link: [GITHUB_REPO_URL]
+Candidate Name: Shaurya Mudgal
+Institution & Roll Identifier: VIT-AP University | 23BCE8126
+GitHub Repository Link: https://github.com/shauryamudgal/yubi-challenge-voice-safety/blob/main/SUBMISSION.md
 Target Commit Hash: Frozen HEAD SHA (exact 40-char hash submitted via coordinator form)
 
 ## 1. Problem Definition
