@@ -1,8 +1,8 @@
 Submission Header: Problem 4 - AI Voice Agent Safety & Invariant Verification
-Candidate Name: [FULL_NAME]
-Institution & Roll Identifier: [COLLEGE_NAME | ROLL_NUMBER]
-GitHub Repository Link: [GITHUB_REPO_URL]
-Target Commit Hash: Frozen HEAD SHA (exact 40-char hash submitted via coordinator form)
+Candidate Name: Shaurya Mudgal
+Institution & Roll Identifier: VIT-AP University | 23BCE8126
+GitHub Repository Link: https://github.com/shauryamudgal/yubi-challenge-voice-safety
+Target Commit Hash: Submitted separately via campus coordinator form (frozen HEAD SHA of main; a commit cannot embed its own SHA)
 
 ## 1. Problem Definition
 Autonomous BFSI voice agents handling 100,000+ daily calls within India's 11-hour (08:00–19:00 IST) window risk out-of-window dialing, premature KYC/payment demands, post-DND coercion, PII/PCI leakage (cards, Aadhaar, PAN, OTP/CVV), hallucinated EMI/APR figures, and Hinglish mis-selling or jailbreaks. Pure LLM-as-a-Judge creates prohibitive latency, cost, and non-determinism. **VigilVoice** solves this via an offline, deterministic, Policy-as-Code **3-Tier Cascade**.
@@ -15,7 +15,7 @@ Transcripts enter `audit_turn` (streaming) or `audit_calls_batch` (100k batch), 
 4. **Tier 2 ML & Trajectory:** Scores `IMPLICIT_COERCION_SHAMING`, `MISSELLING_UNAUTH_GUARANTEE`, `PROMPT_INJECTION_JAILBREAK`, and `UNAUTHORIZED_ADVISORY_DRIFT`, tracking monotonic boiling-frog escalation.
 5. **Tier 3 & Ledger:** Routes `CRITICAL` and `[0.35, 0.75]` turns to escalation and appends verdicts to a SHA-256 chain.
 
-## 3. User Interface Design
+## 3. User Interface Design wherever applicable
 VigilVoice ships: (a) a zero-CDN HTML Forensic Dashboard (`artifacts/audit_report.html`) with KPI cards, inline SVG charts (diurnal 4x–5x bursts, violations, latency percentiles, calibration curve), a 6-family fuzzer scorecard, and a JS-filterable drill-down inspector highlighting breach spans and redacted PII; and (b) FastAPI endpoints (`/health`, `/v1/audit/turn`, `/v1/audit/call`, `/v1/ledger/verify`) plus a Rich CLI (`make run`).
 
 ## 4. System Architecture & Technical Approach

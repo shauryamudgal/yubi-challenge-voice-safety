@@ -34,8 +34,12 @@
 
 ## One-Command Execution (Zero Network Access)
 
+Repository: `https://github.com/shauryamudgal/yubi-challenge-voice-safety`
+
 ### Local (`uv` + Python 3.12)
 ```bash
+git clone https://github.com/shauryamudgal/yubi-challenge-voice-safety.git
+cd yubi-challenge-voice-safety
 make run
 ```
 
@@ -45,7 +49,7 @@ docker build -t vigilvoice .
 docker run --rm --network none -v "$(pwd)/artifacts:/app/artifacts" vigilvoice
 ```
 
-Both commands run all 50 tests (including the 6 `hypothesis` formal invariants and 6-family adversarial red-team fuzzer), execute the Naive Baseline vs. VigilVoice 100,000-call diurnal benchmark + 10,000-call no-dedup stress test, verify the 100,000-entry SHA-256 ledger, and generate:
+Both commands run well under the 3-minute cutoff (`~47s` local `make run`, `~57s` offline Docker run), executing all 50 tests (including the 6 `hypothesis` formal invariants and 6-family adversarial red-team fuzzer), the Naive Baseline vs. VigilVoice 100,000-call diurnal benchmark + 10,000-call no-dedup stress test, 100,000-entry SHA-256 ledger verification, and generating:
 - `artifacts/audit_report.html` (zero-CDN single-file interactive forensic dashboard)
 - `artifacts/benchmark_results.json` (complete machine-readable telemetry)
 
@@ -73,6 +77,12 @@ Both commands run all 50 tests (including the 6 `hypothesis` formal invariants a
 ## Repository Layout & Additional Commands
 
 ```text
+README.md                            # Architecture overview, benchmarks, and one-command run
+SUBMISSION.md                        # Technical write-up conforming to Yubi template (<= 800 words)
+Dockerfile                           # Multi-stage pinned Python 3.12 container (zero network runtime)
+Makefile                             # make run | make test | make bench | make serve | make docker-run
+pyproject.toml                       # Pinned Python 3.12 dependencies, pytest & ruff config
+uv.lock                              # Exact deterministic dependency lockfile
 policies/bfsi_voice_v1.yaml          # Declarative Policy-as-Code ruleset
 src/voice_guard/domain/              # Pydantic v2 schemas, ordered Severity, exceptions
 src/voice_guard/policy/              # YAML loader, strict schema validator, SHA-256 hasher
